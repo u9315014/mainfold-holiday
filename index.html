@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>總院預休規劃表 (2027 / 民國116年)</title>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --sunday-bg: #fff5f5;
+      --saturday-bg: #f8fafc;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Header - Compact & Mobile Friendly */
+    .topbar {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.22);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .brand .sub {
+      font-size: 0.76rem;
+      opacity: 0.92;
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill-today {
+      background: rgba(255,255,255,0.16);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-sync {
+      background: rgba(15, 23, 42, 0.28);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+    .sync-dot.pulsing {
+      animation: pulse 1.2s infinite;
+      background: #fbbf24;
+    }
+    .sync-dot.offline {
+      background: #94a3b8;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .pill-admin {
+      background: #fbbf24;
+      color: #78350f;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      min-height: 36px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-light:hover:not(:disabled) { background: rgba(255,255,255,0.26); }
+    .btn-white { background: #fff; color: var(--primary); }
+    .btn-white:hover:not(:disabled) { background: #f0fdfa; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-warn { background: #f59e0b; color: #fff; }
+    .btn-warn:hover:not(:disabled) { background: #d97706; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+    .btn-sm { padding: 4px 8px; font-size: 0.76rem; min-height: 30px; }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: 12px auto 36px;
+      padding: 0 14px;
+    }
+
+    /* Admin Quick Bar */
+    .status-banner {
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.83rem;
+      border: 1px solid transparent;
+    }
+    .banner-admin-tool {
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+    }
+
+    /* Stats Summary Bar */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .panel-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hint { font-size: 0.74rem; color: var(--muted); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff;
+      min-width: 0;
+    }
+    .stat-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .stat-person {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .stat-person > div {
+      min-width: 0;
+      overflow: hidden;
+    }
+    .avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .stat-name { font-weight: 700; font-size: 0.83rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-emp { font-size: 0.68rem; color: var(--muted); }
+    .stat-num { text-align: right; flex-shrink: 0; }
+    .stat-count { font-size: 1rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stat-days { font-size: 0.68rem; color: var(--muted); }
+
+    /* Legend & View Toggle */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 0.74rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 100%;
+    }
+    .b-holiday { background: #fee2e2; color: #b91c1c; }
+    .b-hc { background: #dcfce7; color: #15803d; }
+    .b-mri { background: #ede9fe; color: #6d28d9; }
+    .b-ct { background: #ffedd5; color: #c2410c; }
+    .b-dept { background: #dbeafe; color: #1d4ed8; }
+    .b-lock { background: #e2e8f0; color: #475569; }
+
+    /* Full-Month Calendar Card with Integrated Month Scroller Header */
+    .cal-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    /* Integrated Month Scroll Strip + Status Subbar fused onto Calendar */
+    .cal-integrated-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 4;
+    }
+    .cal-month-strip {
+      display: flex;
+      align-items: stretch;
+      padding: 6px 6px 5px;
+      gap: 5px;
+    }
+    .month-step-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .month-step-btn:hover { background: #f0fdfa; border-color: var(--primary); }
+    .month-step-btn:active { background: var(--primary-soft); }
+
+    .month-scroll {
+      flex: 1;
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 1px 0;
+    }
+    .month-scroll::-webkit-scrollbar { display: none; }
+
+    .month-btn {
+      flex: 1 0 64px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text);
+      transition: all 0.15s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .month-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .month-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 5px rgba(15, 118, 110, 0.25);
+    }
+    .month-btn .m-sub {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 1px;
+    }
+
+    .cal-status-subbar {
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .cal-status-subbar.st-open { background: #f0fdf4; color: #065f46; }
+    .cal-status-subbar.st-warn { background: #fffbeb; color: #92400e; }
+    .cal-status-subbar.st-locked { background: #fef2f2; color: #991b1b; }
+
+    /* Calendar Grid Body Wrapper with Giant Faint Month Number Watermark */
+    .cal-body-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .cal-month-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(230px, 38vw, 460px);
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: rgba(15, 118, 110, 0.085);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 2;
+    }
+
+    .cal-head {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-head div {
+      padding: 8px 2px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 3;
+    }
+    .cal-head div:first-child { color: var(--danger); }
+    .cal-head div:last-child { color: var(--info); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .cal-cell {
+      min-height: 120px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      cursor: pointer;
+      transition: background 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+      background: #fff;
+      min-width: 0;
+    }
+    /* Keep all foreground text & chips crisply above the background month watermark */
+    .cal-cell > * {
+      position: relative;
+      z-index: 3;
+    }
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell:hover { background: #f0fdfa; }
+    .cal-cell:active { background: #ccfbf1; }
+    .cal-cell.empty { background: #f8fafc; cursor: default; }
+    .cal-cell.empty:hover, .cal-cell.empty:active { background: #f8fafc; }
+    .cal-cell.sun { background: var(--sunday-bg); }
+    .cal-cell.sat { background: var(--saturday-bg); }
+    .cal-cell.holiday-bg { background: #fff1f2; }
+    .cal-cell.locked-cell { background: repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 7px, #f1f5f9 7px, #f1f5f9 14px); }
+    .cal-cell.today-ring { box-shadow: inset 0 0 0 2px var(--primary); }
+    .cal-cell.lock-mode-hover:hover { box-shadow: inset 0 0 0 2px #f59e0b; background: #fffbeb; }
+
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .day-num {
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+    .cal-cell.sun .day-num, .cal-cell.holiday-bg .day-num { color: var(--danger); }
+    .cal-cell.sat .day-num { color: var(--info); }
+    .cell-flags { display: flex; gap: 2px; align-items: center; font-size: 0.72rem; }
+    .cell-count-pill { font-size: 0.68rem; color: #64748b; font-weight: 700; }
+
+    /* 預休人員名單置頂（緊接日期下方） */
+    .leaves-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 2px;
+    }
+    /* Memo / 節日與排程固定置於日期格最下方 */
+    .events-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: auto;
+      padding-top: 3px;
+    }
+    .events-box .badge {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    .leave-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .leave-chip .note-dot {
+      font-weight: 500;
+      font-size: 0.68rem;
+      opacity: 0.92;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .leave-chip .mobile-note-star { display: none; }
+
+    /* Optional Card List View */
+    .list-view {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .list-card.sun, .list-card.holiday-bg { border-left: 4px solid var(--danger); }
+    .list-card.sat { border-left: 4px solid var(--info); }
+    .list-card.locked-cell { background: #f1f5f9; }
+    .list-date {
+      min-width: 56px;
+      text-align: center;
+      padding-right: 10px;
+      border-right: 1px solid var(--border);
+    }
+    .list-date .d { font-size: 1.12rem; font-weight: 800; line-height: 1.1; }
+    .list-date .w { font-size: 0.74rem; color: var(--muted); }
+    .list-body { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .list-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      overflow: hidden;
+    }
+    .modal.modal-lg { max-width: 820px; }
+    .modal-header {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.02rem; }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+      padding: 2px 8px;
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-footer {
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    /* Form Controls */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      min-height: 40px;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    textarea { min-height: 160px; resize: vertical; }
+
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    table.tbl th, table.tbl td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.tbl th { background: #f8fafc; font-weight: 700; }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .alert-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      border: 1px solid;
+    }
+    .alert-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .alert-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================
+       MOBILE OPTIMIZATIONS (FULL-MONTH 7-COL GRID + BOTTOM SHEET)
+       ========================================================= */
+    @media (max-width: 768px) {
+      .topbar { padding: 8px 10px; }
+      .brand h1 { font-size: 1.05rem; }
+      .brand .sub { font-size: 0.72rem; gap: 5px; }
+      .actions { width: 100%; justify-content: space-between; gap: 4px; }
+      .actions .btn { flex: 1; padding: 6px 4px; font-size: 0.75rem; min-height: 32px; }
+
+      .container { padding: 0 5px; margin: 8px auto 28px; }
+
+      /* Compact 3x2 Cumulative Stats Strip */
+      .panel { padding: 8px 9px; margin-bottom: 8px; }
+      .panel-header { margin-bottom: 6px; }
+      .panel-title { font-size: 0.8rem; }
+      .panel-header .hint { display: none; }
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .stat-card { padding: 5px 6px; border-radius: 7px; }
+      .stat-person { gap: 4px; }
+      .avatar { width: 21px; height: 21px; font-size: 0.72rem; border-radius: 5px; }
+      .stat-name { font-size: 0.76rem; }
+      .stat-emp { display: none; }
+      .stat-count { font-size: 0.86rem; }
+      .stat-days { font-size: 0.6rem; }
+
+      .toolbar { margin-bottom: 6px; }
+      .legend { gap: 4px; }
+      .legend .badge { font-size: 0.65rem; padding: 1px 5px; }
+
+      /* Integrated Month Scroll Bar on Mobile */
+      .cal-wrap { border-radius: 9px; }
+      .cal-month-strip { padding: 5px 4px 4px; gap: 4px; }
+      .month-step-btn { padding: 0 7px; font-size: 0.95rem; border-radius: 7px; }
+      .month-scroll { gap: 4px; }
+      .month-btn { flex: 0 0 54px; padding: 4px 2px; font-size: 0.78rem; border-radius: 7px; }
+      .month-btn .m-sub { font-size: 0.58rem; }
+      .cal-status-subbar { padding: 4px 8px; font-size: 0.72rem; gap: 4px; }
+
+      /* Giant Mobile Month Watermark */
+      .cal-month-watermark {
+        font-size: clamp(195px, 56vw, 270px);
+      }
+
+      /* Mobile Full-Month 7-Column Calendar Cells */
+      .cal-head div { padding: 6px 1px; font-size: 0.75rem; }
+      .cal-cell {
+        min-height: 76px;
+        padding: 3px 2px;
+        gap: 2px;
+      }
+      .day-num { font-size: 0.78rem; }
+      .cell-flags { font-size: 0.62rem; }
+      .cell-count-pill { display: none; }
+
+      .events-box {
+        padding-top: 2px;
+      }
+      .events-box .badge {
+        font-size: 0.56rem;
+        padding: 1px 2px;
+        border-radius: 3px;
+        line-height: 1.15;
+      }
+
+      /* Multi-person compact horizontal pill wrap inside narrow mobile cells */
+      .leaves-box {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px;
+        margin-top: 1px;
+      }
+      .leave-chip {
+        padding: 1px 4px;
+        font-size: 0.66rem;
+        border-radius: 4px;
+        line-height: 1.25;
+      }
+      .leave-chip .note-dot { display: none; }
+      .leave-chip .mobile-note-star { display: inline; font-size: 0.58rem; opacity: 0.9; }
+
+      /* Mobile Bottom Sheet Modals */
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal, .modal.modal-lg {
+        max-width: 100%;
+        max-height: 88vh;
+        border-radius: 18px 18px 0 0;
+      }
+      .modal-header::before {
+        content: '';
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 4px;
+        border-radius: 999px;
+        background: #cbd5e1;
+      }
+      .modal-header { position: relative; padding-top: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .input, select, textarea { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>
+        📅 總院預休規劃表
+        <span id="adminBadge" class="pill-admin" style="display:none;">管理員</span>
+      </h1>
+      <div class="sub">
+        <span>2027(116年)</span>
+        <span class="pill-today" id="realDateDisplay">今日：載入中...</span>
+        <span class="pill-sync" id="syncPill" onclick="manualCloudSync()" title="點擊立即與雲端同步">
+          <span class="sync-dot offline" id="syncDot"></span>
+          <span id="syncStatusText">本機模式</span>
+        </span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-white" onclick="openBatchModal()">➕ 批次登記</button>
+      <button class="btn btn-light" onclick="openScheduleModal()">🗓️ 排程總覽</button>
+      <button class="btn btn-light" onclick="openStatsModal()">📊 次數統計</button>
+      <button class="btn btn-light" onclick="openLineModal()">📋 匯出</button>
+      <button class="btn btn-light" id="adminToggleBtn" onclick="handleAdminClick()">🔐 管理員</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Admin Quick Bar -->
+  <div id="adminQuickBar" class="status-banner banner-admin-tool" style="display:none;">
+    <div>
+      <strong>🛠️ 管理員：</strong>
+      <span id="lockModeHint">可編修任何月份（含已鎖定月份）</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:5px;">
+      <button class="btn btn-sm btn-warn" id="btnLockMode" onclick="toggleLockEditMode()">🔒 點選單日鎖定/解鎖</button>
+      <button class="btn btn-sm btn-outline" onclick="lockEntireCurrentMonth(true)">全月鎖定</button>
+      <button class="btn btn-sm btn-outline" onclick="lockEntireCurrentMonth(false)">解除本月鎖</button>
+      <button class="btn btn-sm btn-primary" onclick="openSettingsModal()">⚙️ 系統/雲端設定</button>
+      <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">登出</button>
+    </div>
+  </div>
+
+  <!-- Cumulative Leave Counter (Starting 2027/01) -->
+  <section class="panel">
+    <div class="panel-header">
+      <div class="panel-title">
+        📊 休假累計次數（2027年1月起算・連續日算 1 次）
+      </div>
+      <div class="hint">點擊人員卡片查看明細（1–12月全年計次，跨月連續計 1 次）</div>
+    </div>
+    <div class="stats-grid" id="statsSummaryGrid"></div>
+  </section>
+
+  <!-- Legend & View Switcher -->
+  <div class="toolbar">
+    <div class="legend">
+      <span class="badge b-holiday">🎌 國定假日</span>
+      <span class="badge b-hc">🏥 健管開放</span>
+      <span class="badge b-mri">🧲 MRI保養</span>
+      <span class="badge b-ct">🔧 CT保養</span>
+      <span class="badge b-dept">📌 科內事項</span>
+      <span class="badge b-lock">🔒 鎖定</span>
+    </div>
+    <div style="display:flex; gap:5px; align-items:center;">
+      <button class="btn btn-sm btn-outline" id="btnViewSwitch" onclick="toggleViewMode()">📋 列表檢視</button>
+      <button class="btn btn-sm btn-outline" id="btnCloudPull" style="display:none;" onclick="manualCloudSync()">🔄 立即同步</button>
+    </div>
+  </div>
+
+  <!-- Full-Month Calendar Card with Integrated Month Scroller & Lock Status -->
+  <section class="cal-wrap" id="calWrap">
+    <div class="cal-integrated-header">
+      <div class="cal-month-strip">
+        <button class="month-step-btn" onclick="stepMonth(-1)" title="上一個月">‹</button>
+        <div class="month-scroll" id="monthBar"></div>
+        <button class="month-step-btn" onclick="stepMonth(1)" title="下一個月">›</button>
+      </div>
+      <div id="monthStatusBanner" class="cal-status-subbar st-open"></div>
+    </div>
+
+    <div class="cal-body-wrap" id="calBodyWrap">
+      <div class="cal-month-watermark" id="calMonthWatermark" aria-hidden="true">1</div>
+      <div class="cal-head" id="calHead">
+        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="list-view" id="listView"></div>
+  </section>
+</main>
+
+<!-- Modal: Day Detail & Edit -->
+<div class="modal-backdrop" id="dayModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="dayModalTitle">日期詳情</h3>
+      <button class="modal-close" onclick="closeModal('dayModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="dayModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('dayModal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Batch Registration -->
+<div class="modal-backdrop" id="batchModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>➕ 批次登記預休</h3>
+      <button class="modal-close" onclick="closeModal('batchModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>選擇人員</label>
+        <select id="batchStaff"></select>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>開始日期（2027年）</label>
+          <input type="date" id="batchStart" class="input" min="2027-01-01" max="2027-12-31" onchange="validateBatchRange()" />
+        </div>
+        <div class="field">
+          <label>結束日期（2027年）</label>
+          <input type="date" id="batchEnd" class="input" min="2027-01-01" max="2027-12-31" onchange="validateBatchRange()" />
+        </div>
+      </div>
+      <div class="field">
+        <label>備註（選填，如：新增、已協調換班）</label>
+        <input type="text" id="batchNote" class="input" placeholder="可留空" />
+      </div>
+      <div id="batchValidationBox"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('batchModal')">取消</button>
+      <button class="btn btn-primary" id="batchSubmitBtn" onclick="submitBatchLeave()">確認登記</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Schedule Overview -->
+<div class="modal-backdrop" id="scheduleModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>🗓️ 2027年（116年）排程總覽</h3>
+      <button class="modal-close" onclick="closeModal('scheduleModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="scheduleModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('scheduleModal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Leave Stats Detail -->
+<div class="modal-backdrop" id="statsModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="statsModalTitle">📊 休假累計次數明細（2027年1月起算）</h3>
+      <button class="modal-close" onclick="closeModal('statsModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="statsModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('statsModal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: LINE Export -->
+<div class="modal-backdrop" id="lineModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 LINE 記事本格式匯出</h3>
+      <button class="modal-close" onclick="closeModal('lineModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.86rem; cursor:pointer;">
+          <input type="radio" name="lineScope" value="month" checked onchange="renderLineExport()" /> 僅匯出當月
+        </label>
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.86rem; cursor:pointer;">
+          <input type="radio" name="lineScope" value="year" onchange="renderLineExport()" /> 匯出 2027 全年
+        </label>
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.86rem; cursor:pointer;">
+          <input type="checkbox" id="lineIncludeStats" checked onchange="renderLineExport()" /> 附帶 1 月起累計次數
+        </label>
+      </div>
+      <textarea id="lineOutput" readonly></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="exportCSV()">⬇️ Excel (CSV)</button>
+      <button class="btn btn-primary" onclick="copyLineText()">📋 一鍵複製</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Admin Login -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <h3>🔐 管理員登入</h3>
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>管理員密碼（預設：1234）</label>
+        <input type="password" id="adminPwdInput" class="input" placeholder="請輸入密碼" onkeydown="if(event.key==='Enter') submitAdminLogin()" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('loginModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitAdminLogin()">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Admin Settings -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>⚙️ 管理員系統設定</h3>
+      <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs" id="settingsTabs">
+        <button class="tab-btn active" onclick="switchSettingsTab('lock')">🔒 自動鎖月設定</button>
+        <button class="tab-btn" onclick="switchSettingsTab('staff')">👥 人員名單管理</button>
+        <button class="tab-btn" onclick="switchSettingsTab('cloud')">☁️ 雲端同步 / 備份</button>
+      </div>
+      <div id="settingsTabContent"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('settingsModal')">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   1. PURE LOCAL INTEGER DATE UTILITIES (ZERO TIMEZONE SHIFT)
+   ========================================================= */
+const YEAR = 2027;
+const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+const STORAGE_KEY = 'main_hospital_leave_2027_v3';
+const REALTIME_POLL_MS = 10000;
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function toDateStr(y, m, d) { return `${y}-${pad2(m)}-${pad2(d)}`; }
+function parseDateStr(str) {
+  const [y, m, d] = str.split('-').map(Number);
+  return { y, m, d };
+}
+function dayIndex(y, m, d) {
+  return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+}
+function dayIndexFromStr(str) {
+  const { y, m, d } = parseDateStr(str);
+  return dayIndex(y, m, d);
+}
+function strFromDayIndex(idx) {
+  const dt = new Date(idx * 86400000);
+  return toDateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+}
+function getTodayLocal() {
+  const now = new Date();
+  return {
+    y: now.getFullYear(),
+    m: now.getMonth() + 1,
+    d: now.getDate(),
+    w: now.getDay(),
+    str: toDateStr(now.getFullYear(), now.getMonth() + 1, now.getDate())
+  };
+}
+function formatNowTime() {
+  const now = new Date();
+  return `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+}
+function daysInMonth(y, m) {
+  return new Date(y, m, 0).getDate();
+}
+function weekdayOf(y, m, d) {
+  return new Date(y, m - 1, d).getDay();
+}
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* =========================================================
+   2. DEFAULT DATA (STAFF, LEAVES, 2027 HOLIDAYS & SCHEDULES)
+   ========================================================= */
+const DEFAULT_STAFF = [
+  { id: '017711', name: '翟世嶸', short: '嶸', color: '#0284c7' },
+  { id: '020493', name: '林佩瑩', short: '瑩', color: '#059669' },
+  { id: '009845', name: '黃慧琦', short: '琦', color: '#d97706' },
+  { id: '020137', name: '吳美嫻', short: '嫻', color: '#7c3aed' },
+  { id: '018285', name: '林浚宏', short: '宏', color: '#db2777' },
+  { id: '020843', name: '周筱婷', short: '婷', color: '#4f46e5' },
+  { id: '012525', name: '賴威安', short: '安', color: '#0d9488' },
+  { id: '018843', name: '施沁妤', short: '妤', color: '#e11d48' },
+  { id: '021117', name: '潘柏宇', short: '宇', color: '#2563eb' },
+  { id: '020205', name: '黃德睿', short: '睿', color: '#65a30d' },
+  { id: '004251', name: '廖娸君', short: '君', color: '#9333ea' },
+  { id: '020159', name: '涂聖德', short: '德', color: '#ea580c' },
+  { id: '003819', name: '黃孟珠', short: '珠', color: '#0891b2' },
+  { id: '020499', name: '林奕呈', short: '呈', color: '#c026d3' },
+  { id: '003535', name: '洪忠毅', short: '毅', color: '#16a34a' },
+  { id: '004214', name: '莊家蓁', short: '蓁', color: '#b45309' },
+  { id: '005168', name: '趙明政', short: '政', color: '#334155' },
+  { id: '018881', name: '陳怡鈞', short: '鈞', color: '#dc2626' }
+];
+
+function makeDateRangeLeaves(staffId, startStr, endStr, note = '') {
+  const res = [];
+  const s = dayIndexFromStr(startStr);
+  const e = dayIndexFromStr(endStr);
+  for (let i = s; i <= e; i++) {
+    res.push({ date: strFromDayIndex(i), staffId, note });
+  }
+  return res;
+}
+
+const DEFAULT_LEAVES = [];
+
+const DEFAULT_SCHEDULES = [
+  // 2027 (民國116年) 國定假日
+  { date: '2027-01-01', type: 'holiday', title: '元旦' },
+  { date: '2027-02-04', type: 'holiday', title: '小年夜' },
+  { date: '2027-02-05', type: 'holiday', title: '除夕' },
+  { date: '2027-02-06', type: 'holiday', title: '春節初一' },
+  { date: '2027-02-07', type: 'holiday', title: '春節初二' },
+  { date: '2027-02-08', type: 'holiday', title: '春節初三' },
+  { date: '2027-02-09', type: 'holiday', title: '春節補假(初四)' },
+  { date: '2027-02-10', type: 'holiday', title: '春節補假(初五)' },
+  { date: '2027-02-28', type: 'holiday', title: '和平紀念日' },
+  { date: '2027-03-01', type: 'holiday', title: '和平紀念日補假' },
+  { date: '2027-04-04', type: 'holiday', title: '兒童節' },
+  { date: '2027-04-05', type: 'holiday', title: '清明節' },
+  { date: '2027-04-06', type: 'holiday', title: '兒童節補假' },
+  { date: '2027-04-30', type: 'holiday', title: '勞動節補假' },
+  { date: '2027-05-01', type: 'holiday', title: '勞動節' },
+  { date: '2027-06-09', type: 'holiday', title: '端午節' },
+  { date: '2027-09-15', type: 'holiday', title: '中秋節' },
+  { date: '2027-09-28', type: 'holiday', title: '教師節' },
+  { date: '2027-10-10', type: 'holiday', title: '國慶日' },
+  { date: '2027-10-11', type: 'holiday', title: '國慶日補假' },
+  { date: '2027-10-25', type: 'holiday', title: '台灣光復紀念日' },
+  { date: '2027-12-24', type: 'holiday', title: '行憲紀念日補假' },
+  { date: '2027-12-25', type: 'holiday', title: '行憲紀念日' },
+  { date: '2027-12-31', type: 'holiday', title: '2028元旦補假' },
+
+  // 科內事項
+  { date: '2027-01-06', type: 'dept', title: 'VS tech' },
+  { date: '2027-01-13', type: 'dept', title: '科會' },
+  { date: '2027-01-14', type: 'dept', title: '彰秀' },
+  { date: '2027-01-16', type: 'dept', title: '團檢' },
+  { date: '2027-02-11', type: 'dept', title: '初六（過年2/5-2/12）' },
+  { date: '2027-02-12', type: 'dept', title: '初七（過年2/5-2/12）' },
+
+  // 2027年 健康管理中心 週末(W六)開放日期（共17日）
+  ...[
+    '2027-01-16', '2027-03-20', '2027-04-17', '2027-05-15', '2027-06-19',
+    '2027-07-03', '2027-07-17', '2027-08-07', '2027-08-21', '2027-09-04',
+    '2027-09-18', '2027-10-02', '2027-10-16', '2027-11-06', '2027-11-20',
+    '2027-12-04', '2027-12-18'
+  ].map(date => ({ date, type: 'hc', title: '健管週末開放' })),
+
+  // 第一 MRI (Philips) 保養排程
+  { date: '2027-03-11', type: 'mri', title: '第一MRI保養 (Philips)' },
+  { date: '2027-06-10', type: 'mri', title: '第一MRI保養 (Philips)' },
+  { date: '2027-09-09', type: 'mri', title: '第一MRI保養 (Philips)' },
+  { date: '2027-12-09', type: 'mri', title: '第一MRI保養 (Philips)' },
+
+  // 第二 MRI (Siemens) 保養排程
+  { date: '2027-02-16', type: 'mri', title: '第二MRI保養 (Siemens)' },
+  { date: '2027-05-11', type: 'mri', title: '第二MRI保養 (Siemens)' },
+  { date: '2027-08-10', type: 'mri', title: '第二MRI保養 (Siemens)' },
+  { date: '2027-11-09', type: 'mri', title: '第二MRI保養 (Siemens)' },
+
+  // 116年 CT 保養排程 - 下午
+  { date: '2027-01-05', type: 'ct', title: '512 RCT 保養(下午)' },
+  { date: '2027-04-13', type: 'ct', title: '512 RCT 保養(下午)' },
+  { date: '2027-07-20', type: 'ct', title: '512 RCT 保養(下午)' },
+  { date: '2027-10-15', type: 'ct', title: '512 RCT 保養(下午・原表標W二實為W五)' },
+  { date: '2027-01-07', type: 'ct', title: '128 EVO 保養(下午)' },
+  { date: '2027-04-15', type: 'ct', title: '128 EVO 保養(下午)' },
+  { date: '2027-07-22', type: 'ct', title: '128 EVO 保養(下午)' },
+  { date: '2027-10-07', type: 'ct', title: '128 EVO 保養(下午)' }
+];
+
+/* =========================================================
+   3. APPLICATION STATE, STORAGE & REAL-TIME SYNC ENGINE
+   ========================================================= */
+function createDefaultState() {
+  return {
+    version: 3,
+    staff: JSON.parse(JSON.stringify(DEFAULT_STAFF)),
+    leaves: JSON.parse(JSON.stringify(DEFAULT_LEAVES)),
+    schedules: JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)),
+    lockedDates: [],
+    settings: {
+      adminPassword: '1234',
+      autoLockEnabled: true,
+      autoLockDays: 5,
+      gasUrl: ''
+    }
+  };
+}
+
+let state = loadState();
+let currentMonth = 1;
+let isAdmin = false;
+let lockEditMode = false;
+let viewMode = 'grid'; // 'grid' | 'list'
+let currentSettingsTab = 'lock';
+let activeDayModalDate = null;
+
+// Real-time sync flags
+let isPulling = false;
+let isPushing = false;
+let lastSyncTime = '';
+let pollTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    return {
+      version: 3,
+      staff: Array.isArray(parsed.staff) && parsed.staff.length ? parsed.staff : def.staff,
+      leaves: Array.isArray(parsed.leaves) ? parsed.leaves : def.leaves,
+      schedules: Array.isArray(parsed.schedules) && parsed.schedules.length ? parsed.schedules : def.schedules,
+      lockedDates: Array.isArray(parsed.lockedDates) ? parsed.lockedDates : [],
+      settings: Object.assign({}, def.settings, parsed.settings || {}, {
+        gasUrl: (parsed.settings && parsed.settings.gasUrl) ? parsed.settings.gasUrl : def.settings.gasUrl
+      })
+    };
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+function getStateSignature(st) {
+  return JSON.stringify({
+    staff: st.staff,
+    leaves: st.leaves,
+    schedules: st.schedules,
+    lockedDates: st.lockedDates,
+    autoLockEnabled: st.settings.autoLockEnabled,
+    autoLockDays: st.settings.autoLockDays
+  });
+}
+
+function updateSyncBadge(mode, text) {
+  const dot = document.getElementById('syncDot');
+  const label = document.getElementById('syncStatusText');
+  if (!dot || !label) return;
+  dot.className = 'sync-dot' + (mode === 'busy' ? ' pulsing' : (mode === 'offline' ? ' offline' : ''));
+  label.textContent = text;
+}
+
+async function mutateAndSync(mutatorFn) {
+  mutatorFn(state);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+
+  if (!state.settings.gasUrl) return;
+
+  isPushing = true;
+  updateSyncBadge('busy', '同步上傳中...');
+  try {
+    const sep = state.settings.gasUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${state.settings.gasUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+    const remote = await res.json();
+    if (remote && remote.initialized !== false && Array.isArray(remote.leaves)) {
+      const merged = {
+        version: 3,
+        staff: (Array.isArray(remote.staff) && remote.staff.length) ? remote.staff : state.staff,
+        leaves: remote.leaves,
+        schedules: (Array.isArray(remote.schedules) && remote.schedules.length) ? remote.schedules : state.schedules,
+        lockedDates: Array.isArray(remote.lockedDates) ? remote.lockedDates : [],
+        settings: Object.assign({}, state.settings, remote.settings || {}, { gasUrl: state.settings.gasUrl })
+      };
+      mutatorFn(merged);
+      state = merged;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    await fetch(state.settings.gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveAll',
+        payload: {
+          staff: state.staff,
+          leaves: state.leaves,
+          schedules: state.schedules,
+          lockedDates: state.lockedDates,
+          settings: {
+            autoLockEnabled: state.settings.autoLockEnabled,
+            autoLockDays: state.settings.autoLockDays
+          }
+        }
+      })
+    });
+
+    lastSyncTime = formatNowTime();
+    updateSyncBadge('online', `即時同步 • ${lastSyncTime}`);
+  } catch (err) {
+    updateSyncBadge('offline', '離線暫存（待重連）');
+    showToast('網路不穩，變更已先儲存於本機');
+  } finally {
+    isPushing = false;
+  }
+}
+
+async function pullFromCloud({ notify = false, silent = false } = {}) {
+  if (!state.settings.gasUrl) {
+    if (notify) showToast('尚未設定 Google Sheets 網址');
+    return;
+  }
+  if (isPulling || isPushing) return;
+  isPulling = true;
+  if (!silent) updateSyncBadge('busy', '同步拉取中...');
+
+  try {
+    const sep = state.settings.gasUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${state.settings.gasUrl}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+    const data = await res.json();
+
+    if (data && data.initialized !== false && Array.isArray(data.leaves)) {
+      const oldSig = getStateSignature(state);
+      const nextState = {
+        version: 3,
+        staff: (Array.isArray(data.staff) && data.staff.length) ? data.staff : state.staff,
+        leaves: data.leaves,
+        schedules: (Array.isArray(data.schedules) && data.schedules.length) ? data.schedules : state.schedules,
+        lockedDates: Array.isArray(data.lockedDates) ? data.lockedDates : [],
+        settings: Object.assign({}, state.settings, data.settings || {}, { gasUrl: state.settings.gasUrl })
+      };
+      const newSig = getStateSignature(nextState);
+
+      if (oldSig !== newSig) {
+        state = nextState;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+        if (document.getElementById('dayModal').classList.contains('open') && activeDayModalDate) {
+          const activeEl = document.activeElement;
+          if (!activeEl || activeEl.tagName !== 'INPUT') {
+            openDayModal(activeDayModalDate);
+          }
+        }
+        if (silent) showToast('🔔 已即時更新雲端最新預休變更');
+      }
+      if (notify) showToast('✅ 已與 Google Sheets 同步最新資料');
+    } else if (notify && data && data.initialized === false) {
+      showToast('雲端試算表尚未初始化，請管理員先推送資料');
+    }
+
+    lastSyncTime = formatNowTime();
+    updateSyncBadge('online', `即時同步 • ${lastSyncTime}`);
+  } catch (err) {
+    updateSyncBadge('offline', '離線模式');
+    if (notify) showToast('雲端拉取失敗，目前顯示本機資料');
+  } finally {
+    isPulling = false;
+  }
+}
+
+function manualCloudSync() {
+  if (!state.settings.gasUrl) {
+    showToast('目前為本機模式（管理員可設定雲端同步）');
+    return;
+  }
+  pullFromCloud({ notify: true, silent: false });
+}
+
+function startRealtimeSync() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => {
+    if (state.settings.gasUrl && !document.hidden) {
+      pullFromCloud({ notify: false, silent: true });
+    }
+  }, REALTIME_POLL_MS);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.settings.gasUrl) {
+    pullFromCloud({ notify: false, silent: true });
+  }
+});
+window.addEventListener('focus', () => {
+  if (state.settings.gasUrl) {
+    pullFromCloud({ notify: false, silent: true });
+  }
+});
+window.addEventListener('online', () => {
+  if (state.settings.gasUrl) {
+    pullFromCloud({ notify: false, silent: true });
+  }
+});
+
+/* =========================================================
+   4. AUTO-LOCK & PERMISSION ENGINE
+   ========================================================= */
+function getMonthLockInfo(month) {
+  const today = getTodayLocal();
+  const todayIdx = dayIndex(today.y, today.m, today.d);
+  const firstIdx = dayIndex(YEAR, month, 1);
+  const daysUntilStart = firstIdx - todayIdx;
+  const lockDays = Math.max(0, Number(state.settings.autoLockDays ?? 5));
+  const lockStartStr = strFromDayIndex(firstIdx - lockDays);
+  const isAutoLocked = Boolean(state.settings.autoLockEnabled) && (daysUntilStart <= lockDays);
+  return { month, daysUntilStart, lockDays, lockStartStr, isAutoLocked };
+}
+
+function checkDatePermission(dateStr) {
+  if (isAdmin) return { allowed: true, reason: '' };
+  const { m } = parseDateStr(dateStr);
+  const mInfo = getMonthLockInfo(m);
+  if (mInfo.isAutoLocked) {
+    return {
+      allowed: false,
+      reason: `2027年${m}月已達自動鎖定條件（距離月初 ${mInfo.lockDays} 日內，自 ${mInfo.lockStartStr} 起鎖死），非管理員無法更改。`
+    };
+  }
+  if (state.lockedDates.includes(dateStr)) {
+    return {
+      allowed: false,
+      reason: `${dateStr} 已由管理員手動鎖定，非管理員無法更改。`
+    };
+  }
+  return { allowed: true, reason: '' };
+}
+
+/* =========================================================
+   5. CUMULATIVE LEAVE COUNTER (FROM 2027-01-01, CONSECUTIVE = 1)
+   ========================================================= */
+function computeLeaveStats(staffId) {
+  const validLeaves = state.leaves
+    .filter(l => l.staffId === staffId && l.date >= '2027-01-01' && l.date <= '2027-12-31')
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const dateMap = new Map();
+  for (const item of validLeaves) {
+    if (!dateMap.has(item.date)) dateMap.set(item.date, item.note || '');
+  }
+  const dates = Array.from(dateMap.keys()).sort();
+  const segments = [];
+
+  for (const d of dates) {
+    const idx = dayIndexFromStr(d);
+    const note = dateMap.get(d);
+    const last = segments[segments.length - 1];
+    if (last && idx - last.endIdx === 1) {
+      last.end = d;
+      last.endIdx = idx;
+      last.days += 1;
+      if (note && !last.notes.includes(note)) last.notes.push(note);
+    } else {
+      segments.push({ start: d, end: d, startIdx: idx, endIdx: idx, days: 1, notes: note ? [note] : [] });
+    }
+  }
+
+  return { count: segments.length, totalDays: dates.length, segments };
+}
+
+function formatSegmentLabel(seg) {
+  const s = parseDateStr(seg.start);
+  const e = parseDateStr(seg.end);
+  if (seg.start === seg.end) return `${s.m}/${s.d}`;
+  if (s.m === e.m) return `${s.m}/${s.d}-${e.d}`;
+  return `${s.m}/${s.d}-${e.m}/${e.d}`;
+}
+
+/* =========================================================
+   6. RENDERING UI
+   ========================================================= */
+function renderAll() {
+  const today = getTodayLocal();
+  document.getElementById('realDateDisplay').textContent = `今日 ${today.m}/${today.d}(${WEEKDAYS[today.w]})`;
+  document.getElementById('adminBadge').style.display = isAdmin ? 'inline-block' : 'none';
+  document.getElementById('adminQuickBar').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('adminToggleBtn').textContent = isAdmin ? '⚙️ 設定' : '🔐 管理員';
+  document.getElementById('btnCloudPull').style.display = state.settings.gasUrl ? 'inline-flex' : 'none';
+
+  if (!state.settings.gasUrl) {
+    updateSyncBadge('offline', '本機儲存');
+  } else if (!isPulling && !isPushing) {
+    updateSyncBadge('online', lastSyncTime ? `即時同步 • ${lastSyncTime}` : '即時同步連線中');
+  }
+
+  const btnLockMode = document.getElementById('btnLockMode');
+  btnLockMode.textContent = lockEditMode ? '✅ 結束鎖定模式' : '🔒 點選單日鎖定/解鎖';
+  document.getElementById('lockModeHint').textContent = lockEditMode
+    ? '【單日鎖定模式】點擊日曆任一日期切換鎖定'
+    : '可編修任何月份（含已鎖定月份）';
+
+  renderMonthBar();
+  renderMonthBanner();
+  renderStatsBar();
+  renderCalendar();
+  applyViewMode();
+}
+
+function renderMonthBar() {
+  const bar = document.getElementById('monthBar');
+  let html = '';
+  for (let m = 1; m <= 12; m++) {
+    const info = getMonthLockInfo(m);
+    const mPrefix = `${YEAR}-${pad2(m)}-`;
+    const leaveCount = state.leaves.filter(l => l.date.startsWith(mPrefix)).length;
+    html += `
+      <button class="month-btn ${m === currentMonth ? 'active' : ''}" data-month="${m}" onclick="selectMonth(${m})">
+        ${info.isAutoLocked ? '🔒' : ''}${m}月
+        <span class="m-sub">${leaveCount ? leaveCount + '筆' : '計次'}</span>
+      </button>
+    `;
+  }
+  bar.innerHTML = html;
+
+  const activeBtn = bar.querySelector(`.month-btn[data-month="${currentMonth}"]`);
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
+function renderMonthBanner() {
+  const banner = document.getElementById('monthStatusBanner');
+  const info = getMonthLockInfo(currentMonth);
+
+  if (!state.settings.autoLockEnabled) {
+    banner.className = 'cal-status-subbar st-open';
+    banner.innerHTML = `<div><strong>🔓 2027年${currentMonth}月開放填寫</strong>（自動鎖月目前已關閉）</div>`;
+    return;
+  }
+
+  if (info.isAutoLocked) {
+    banner.className = 'cal-status-subbar st-locked';
+    banner.innerHTML = `
+      <div><strong>🔒 2027年${currentMonth}月已鎖死</strong>（距離月初 ${info.lockDays} 日內，自 ${info.lockStartStr} 起唯讀）</div>
+      <div>${isAdmin ? '<strong>👑 管理員可覆寫編修</strong>' : '異動請洽管理員'}</div>
+    `;
+  } else {
+    const remainOpenDays = info.daysUntilStart - info.lockDays;
+    banner.className = remainOpenDays <= 7 ? 'cal-status-subbar st-warn' : 'cal-status-subbar st-open';
+    banner.innerHTML = `
+      <div><strong>🔓 2027年${currentMonth}月開放中</strong>（<strong>${info.lockStartStr}</strong> 起鎖死，尚餘 <strong>${remainOpenDays}</strong> 天）</div>
+      <div>📌 列入累計次數（連續日算1次）</div>
+    `;
+  }
+}
+
+function renderStatsBar() {
+  const grid = document.getElementById('statsSummaryGrid');
+  grid.innerHTML = state.staff.map(st => {
+    const stat = computeLeaveStats(st.id);
+    return `
+      <div class="stat-card" onclick="openStatsModal('${esc(st.id)}')" title="點擊查看 ${esc(st.name)} 的休假明細">
+        <div class="stat-person">
+          <span class="avatar" style="background:${esc(st.color)}">${esc(st.short)}</span>
+          <div>
+            <div class="stat-name">${esc(st.name)}</div>
+            <div class="stat-emp">${esc(st.id)}</div>
+          </div>
+        </div>
+        <div class="stat-num">
+          <div class="stat-count">${stat.count}<span style="font-size:0.7rem;font-weight:600;">次</span></div>
+          <div class="stat-days">${stat.totalDays}天</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function getScheduleBadgeClass(type) {
+  switch (type) {
+    case 'holiday': return 'b-holiday';
+    case 'hc': return 'b-hc';
+    case 'mri': return 'b-mri';
+    case 'ct': return 'b-ct';
+    default: return 'b-dept';
+  }
+}
+
+function getScheduleIcon(type) {
+  switch (type) {
+    case 'holiday': return '🎌';
+    case 'hc': return '🏥';
+    case 'mri': return '🧲';
+    case 'ct': return '🔧';
+    default: return '📌';
+  }
+}
+
+function getShortScheduleTitle(s) {
+  return s.title
+    .replace(' (Philips)', '')
+    .replace(' (Siemens)', '')
+    .replace(' 保養(下午・原表標W二實為W五)', '')
+    .replace(' 保養(下午)', '')
+    .replace('健管週末開放', '健管開放')
+    .replace('（過年2/5-2/12）', '');
+}
+
+function getStaffById(id) {
+  return state.staff.find(s => s.id === id);
+}
+
+function renderCalendar() {
+  const wm = document.getElementById('calMonthWatermark');
+  if (wm) wm.textContent = String(currentMonth);
+
+  const grid = document.getElementById('calGrid');
+  const listView = document.getElementById('listView');
+  const totalDays = daysInMonth(YEAR, currentMonth);
+  const firstDow = weekdayOf(YEAR, currentMonth, 1);
+  const todayStr = getTodayLocal().str;
+  const mLock = getMonthLockInfo(currentMonth);
+  const isMobile = window.innerWidth <= 768;
+
+  let gridHtml = '';
+  let listHtml = '';
+
+  for (let i = 0; i < firstDow; i++) {
+    gridHtml += `<div class="cal-cell empty"></div>`;
+  }
+
+  for (let d = 1; d <= totalDays; d++) {
+    const dateStr = toDateStr(YEAR, currentMonth, d);
+    const dow = weekdayOf(YEAR, currentMonth, d);
+    const daySchedules = state.schedules.filter(s => s.date === dateStr);
+    const dayLeaves = state.leaves.filter(l => l.date === dateStr);
+    const isHoliday = daySchedules.some(s => s.type === 'holiday');
+    const isManualLock = state.lockedDates.includes(dateStr);
+    const isLockedVisual = mLock.isAutoLocked || isManualLock;
+
+    const classes = ['cal-cell'];
+    if (dow === 0) classes.push('sun');
+    else if (dow === 6) classes.push('sat');
+    if (isHoliday) classes.push('holiday-bg');
+    if (isLockedVisual) classes.push('locked-cell');
+    if (dateStr === todayStr) classes.push('today-ring');
+    if (isAdmin && lockEditMode) classes.push('lock-mode-hover');
+
+    const schedHtml = daySchedules.map(s => {
+      const displayTitle = isMobile ? getShortScheduleTitle(s) : s.title;
+      return `<span class="badge ${getScheduleBadgeClass(s.type)}" title="${esc(s.title)}">${getScheduleIcon(s.type)}${esc(displayTitle)}</span>`;
+    }).join('');
+
+    const fullSchedHtml = daySchedules.map(s =>
+      `<span class="badge ${getScheduleBadgeClass(s.type)}">${getScheduleIcon(s.type)} ${esc(s.title)}</span>`
+    ).join('');
+
+    const leavesHtml = dayLeaves.map(l => {
+      const st = getStaffById(l.staffId);
+      const label = st ? st.short : l.staffId;
+      const color = st ? st.color : '#475569';
+      return `<div class="leave-chip" style="background:${esc(color)}" title="${esc(st ? st.name : l.staffId)}${l.note ? '：' + esc(l.note) : ''}">
+        <span>${esc(label)}</span>${l.note ? `<span class="mobile-note-star">•</span><span class="note-dot">(${esc(l.note)})</span>` : ''}
+      </div>`;
+    }).join('');
+
+    gridHtml += `
+      <div class="${classes.join(' ')}" onclick="handleCellClick('${dateStr}')">
+        <div class="cell-top">
+          <span class="day-num">${d}</span>
+          <span class="cell-flags">
+            ${isManualLock ? '<span title="手動鎖定日">🔒</span>' : (mLock.isAutoLocked ? '<span title="本月自動鎖定" style="opacity:0.65;">🔐</span>' : '')}
+            ${dayLeaves.length ? `<span class="cell-count-pill">${dayLeaves.length}人</span>` : ''}
+          </span>
+        </div>
+        ${leavesHtml ? `<div class="leaves-box">${leavesHtml}</div>` : ''}
+        ${schedHtml ? `<div class="events-box">${schedHtml}</div>` : ''}
+      </div>
+    `;
+
+    // List view card
+    const cardCls = ['list-card'];
+    if (dow === 0) cardCls.push('sun');
+    else if (dow === 6) cardCls.push('sat');
+    if (isHoliday) cardCls.push('holiday-bg');
+    if (isLockedVisual) cardCls.push('locked-cell');
+
+    listHtml += `
+      <div class="${cardCls.join(' ')}" onclick="handleCellClick('${dateStr}')">
+        <div class="list-date">
+          <div class="d">${currentMonth}/${d}</div>
+          <div class="w">週${WEEKDAYS[dow]} ${isManualLock ? '🔒' : (mLock.isAutoLocked ? '🔐' : '')}</div>
+        </div>
+        <div class="list-body">
+          ${leavesHtml ? `<div class="list-tags">${leavesHtml}</div>` : '<div class="hint">尚無預休登記</div>'}
+          ${fullSchedHtml ? `<div class="list-tags">${fullSchedHtml}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  grid.innerHTML = gridHtml;
+  listView.innerHTML = listHtml;
+}
+
+function selectMonth(m) {
+  currentMonth = m;
+  renderAll();
+}
+
+function stepMonth(delta) {
+  let next = currentMonth + delta;
+  if (next < 1) next = 12;
+  if (next > 12) next = 1;
+  selectMonth(next);
+}
+
+function toggleViewMode() {
+  viewMode = viewMode === 'grid' ? 'list' : 'grid';
+  applyViewMode();
+}
+
+function applyViewMode() {
+  const calBodyWrap = document.getElementById('calBodyWrap');
+  const listView = document.getElementById('listView');
+  const btn = document.getElementById('btnViewSwitch');
+
+  if (viewMode === 'grid') {
+    calBodyWrap.style.display = 'block';
+    listView.style.display = 'none';
+    btn.textContent = '📋 列表檢視';
+  } else {
+    calBodyWrap.style.display = 'none';
+    listView.style.display = 'flex';
+    btn.textContent = '🗓️ 全月月曆';
+  }
+}
+
+// 手機左右滑動手勢切換月份（僅在月曆本體滑動時觸發）
+let touchStartX = 0;
+let touchStartY = 0;
+let touchInMonthStrip = false;
+const calWrapEl = document.getElementById('calWrap');
+calWrapEl.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    touchInMonthStrip = Boolean(e.target.closest('.cal-integrated-header'));
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: true });
+calWrapEl.addEventListener('touchend', e => {
+  if (touchInMonthStrip || !touchStartX || e.changedTouches.length !== 1) {
+    touchStartX = 0;
+    touchInMonthStrip = false;
+    return;
+  }
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  touchStartX = 0;
+  touchStartY = 0;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    stepMonth(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+/* =========================================================
+   7. DAY MODAL (VIEW / ADD / REMOVE LEAVES & SCHEDULES)
+   ========================================================= */
+function handleCellClick(dateStr) {
+  if (isAdmin && lockEditMode) {
+    const wasLocked = state.lockedDates.includes(dateStr);
+    mutateAndSync(st => {
+      const idx = st.lockedDates.indexOf(dateStr);
+      if (idx >= 0) st.lockedDates.splice(idx, 1);
+      else st.lockedDates.push(dateStr);
+    });
+    showToast(wasLocked ? `已解除 ${dateStr} 手動鎖定` : `已手動鎖定 ${dateStr}`);
+    return;
+  }
+  openDayModal(dateStr);
+}
+
+function openDayModal(dateStr) {
+  activeDayModalDate = dateStr;
+  const { y, m, d } = parseDateStr(dateStr);
+  const dow = weekdayOf(y, m, d);
+  const perm = checkDatePermission(dateStr);
+  const daySchedules = state.schedules.filter(s => s.date === dateStr);
+  const dayLeaves = state.leaves.filter(l => l.date === dateStr);
+  const isManualLock = state.lockedDates.includes(dateStr);
+
+  document.getElementById('dayModalTitle').textContent = `${y}年${m}月${d}日（週${WEEKDAYS[dow]}）`;
+
+  let html = '';
+
+  if (!perm.allowed) {
+    html += `<div class="alert-box alert-danger">🔒 ${esc(perm.reason)}</div>`;
+  } else if (isAdmin) {
+    const mInfo = getMonthLockInfo(m);
+    if (mInfo.isAutoLocked || isManualLock) {
+      html += `<div class="alert-box alert-warn">👑 此日期對一般使用者已鎖定，您正以<strong>管理員權限</strong>進行編修。</div>`;
+    }
+  }
+
+  // Schedules section
+  html += `<div><strong>📌 當日節日與排程</strong></div>`;
+  if (daySchedules.length) {
+    html += `<div style="display:flex; flex-direction:column; gap:6px;">`;
+    daySchedules.forEach(s => {
+      html += `
+        <div class="item-row">
+          <span class="badge ${getScheduleBadgeClass(s.type)}">${getScheduleIcon(s.type)} ${esc(s.title)}</span>
+          ${isAdmin ? `<button class="btn btn-sm btn-outline" style="color:var(--danger);" onclick="deleteSchedule('${dateStr}', '${esc(s.type)}', '${esc(s.title)}')">刪除</button>` : ''}
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="hint">當日無特殊排程或國定假日</div>`;
+  }
+
+  // Leaves section
+  html += `<div style="margin-top:2px;"><strong>🏖️ 當日預休名單（${dayLeaves.length} 人）</strong></div>`;
+  if (dayLeaves.length) {
+    html += `<div style="display:flex; flex-direction:column; gap:6px;">`;
+    dayLeaves.forEach(l => {
+      const st = getStaffById(l.staffId);
+      html += `
+        <div class="item-row">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="avatar" style="width:26px;height:26px;font-size:0.78rem;background:${esc(st ? st.color : '#64748b')}">${esc(st ? st.short : '?')}</span>
+            <div>
+              <strong>${esc(st ? st.name : l.staffId)}</strong>
+              ${l.note ? `<span class="hint" style="margin-left:6px;">（${esc(l.note)}）</span>` : ''}
+            </div>
+          </div>
+          ${perm.allowed ? `<button class="btn btn-sm btn-danger" onclick="removeLeave('${dateStr}', '${esc(l.staffId)}')">移除</button>` : '<span class="hint">已鎖定</span>'}
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="hint">目前無人登記預休</div>`;
+  }
+
+  // Add leave form
+  if (perm.allowed) {
+    const staffOpts = state.staff.map(s => `<option value="${esc(s.id)}">${esc(s.short)} - ${esc(s.name)} (${esc(s.id)})</option>`).join('');
+    html += `
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-weight:700; margin-bottom:8px;">➕ 新增當日預休</div>
+        <div class="form-row">
+          <div class="field">
+            <label>人員</label>
+            <select id="dayAddStaff">${staffOpts}</select>
+          </div>
+          <div class="field">
+            <label>備註（選填）</label>
+            <input type="text" id="dayAddNote" class="input" placeholder="如：新增、已換班" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px; width:100%;" onclick="addSingleLeave('${dateStr}')">確認登記預休</button>
+      </div>
+    `;
+  }
+
+  // Admin: add schedule or toggle lock
+  if (isAdmin) {
+    html += `
+      <div style="border-top:1px dashed #f59e0b; padding-top:12px; background:#fffbeb; margin:0 -16px -14px; padding:14px 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <strong>🛠️ 管理員排程 / 鎖定</strong>
+          <button class="btn btn-sm ${isManualLock ? 'btn-warn' : 'btn-outline'}" onclick="toggleSingleDateLock('${dateStr}')">
+            ${isManualLock ? '🔓 解除本日鎖定' : '🔒 手動鎖定本日'}
+          </button>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>排程類型</label>
+            <select id="adminSchedType">
+              <option value="dept">📌 科內事項</option>
+              <option value="holiday">🎌 國定假日</option>
+              <option value="hc">🏥 健管週末開放</option>
+              <option value="mri">🧲 MRI保養</option>
+              <option value="ct">🔧 CT保養</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>事項名稱</label>
+            <input type="text" id="adminSchedTitle" class="input" placeholder="如：科會、Maxima CT保養" />
+          </div>
+        </div>
+        <button class="btn btn-warn btn-sm" style="margin-top:8px;" onclick="addSchedule('${dateStr}')">➕ 新增排程項目</button>
+      </div>
+    `;
+  }
+
+  document.getElementById('dayModalBody').innerHTML = html;
+  openModal('dayModal');
+}
+
+function addSingleLeave(dateStr) {
+  const perm = checkDatePermission(dateStr);
+  if (!perm.allowed) { showToast(perm.reason); return; }
+  const staffId = document.getElementById('dayAddStaff').value;
+  const note = document.getElementById('dayAddNote').value.trim();
+
+  mutateAndSync(st => {
+    const existing = st.leaves.find(l => l.date === dateStr && l.staffId === staffId);
+    if (existing) existing.note = note;
+    else st.leaves.push({ date: dateStr, staffId, note });
+  });
+
+  openDayModal(dateStr);
+  showToast('預休登記成功');
+}
+
+function removeLeave(dateStr, staffId) {
+  const perm = checkDatePermission(dateStr);
+  if (!perm.allowed) { showToast(perm.reason); return; }
+
+  mutateAndSync(st => {
+    st.leaves = st.leaves.filter(l => !(l.date === dateStr && l.staffId === staffId));
+  });
+
+  openDayModal(dateStr);
+  showToast('已移除預休紀錄');
+}
+
+function addSchedule(dateStr) {
+  if (!isAdmin) return;
+  const type = document.getElementById('adminSchedType').value;
+  const title = document.getElementById('adminSchedTitle').value.trim();
+  if (!title) { showToast('請輸入事項名稱'); return; }
+
+  mutateAndSync(st => {
+    st.schedules.push({ date: dateStr, type, title });
+  });
+
+  openDayModal(dateStr);
+  showToast('已新增排程事項');
+}
+
+function deleteSchedule(dateStr, type, title) {
+  if (!isAdmin) return;
+  mutateAndSync(st => {
+    const idx = st.schedules.findIndex(s => s.date === dateStr && s.type === type && s.title === title);
+    if (idx >= 0) st.schedules.splice(idx, 1);
+  });
+  openDayModal(dateStr);
+  showToast('已刪除排程事項');
+}
+
+function toggleSingleDateLock(dateStr) {
+  if (!isAdmin) return;
+  mutateAndSync(st => {
+    const idx = st.lockedDates.indexOf(dateStr);
+    if (idx >= 0) st.lockedDates.splice(idx, 1);
+    else st.lockedDates.push(dateStr);
+  });
+  openDayModal(dateStr);
+}
+
+/* =========================================================
+   8. BATCH REGISTRATION
+   ========================================================= */
+function openBatchModal() {
+  const sel = document.getElementById('batchStaff');
+  sel.innerHTML = state.staff.map(s => `<option value="${esc(s.id)}">${esc(s.short)} - ${esc(s.name)} (${esc(s.id)})</option>`).join('');
+  const defaultDate = toDateStr(YEAR, currentMonth, 1);
+  document.getElementById('batchStart').value = defaultDate;
+  document.getElementById('batchEnd').value = defaultDate;
+  document.getElementById('batchNote').value = '';
+  validateBatchRange();
+  openModal('batchModal');
+}
+
+function validateBatchRange() {
+  const start = document.getElementById('batchStart').value;
+  const end = document.getElementById('batchEnd').value;
+  const box = document.getElementById('batchValidationBox');
+  const btn = document.getElementById('batchSubmitBtn');
+
+  if (!start || !end) { box.innerHTML = ''; btn.disabled = true; return; }
+  if (!start.startsWith('2027-') || !end.startsWith('2027-')) {
+    box.innerHTML = `<div class="alert-box alert-danger">請選擇 2027 年內的日期。</div>`;
+    btn.disabled = true;
+    return;
+  }
+  const sIdx = dayIndexFromStr(start);
+  const eIdx = dayIndexFromStr(end);
+  if (eIdx < sIdx) {
+    box.innerHTML = `<div class="alert-box alert-danger">結束日期不可早於開始日期。</div>`;
+    btn.disabled = true;
+    return;
+  }
+
+  const totalDays = eIdx - sIdx + 1;
+  const blockedDates = [];
+  for (let i = sIdx; i <= eIdx; i++) {
+    const dStr = strFromDayIndex(i);
+    const perm = checkDatePermission(dStr);
+    if (!perm.allowed) blockedDates.push(dStr);
+  }
+
+  if (blockedDates.length > 0) {
+    box.innerHTML = `<div class="alert-box alert-danger">🔒 選取區間包含 <strong>${blockedDates.length}</strong> 天已鎖定日期（如 ${blockedDates[0]}），非管理員無法送出批次登記。</div>`;
+    btn.disabled = true;
+  } else {
+    const countsNote = '（1月起連續休假日合併計為 1 次）';
+    box.innerHTML = `<div class="alert-box alert-info">✅ 共選取 <strong>${totalDays} 天</strong>（${start} ～ ${end}）${countsNote}</div>`;
+    btn.disabled = false;
+  }
+}
+
+function submitBatchLeave() {
+  const staffId = document.getElementById('batchStaff').value;
+  const start = document.getElementById('batchStart').value;
+  const end = document.getElementById('batchEnd').value;
+  const note = document.getElementById('batchNote').value.trim();
+
+  const sIdx = dayIndexFromStr(start);
+  const eIdx = dayIndexFromStr(end);
+  if (eIdx < sIdx) return;
+
+  for (let i = sIdx; i <= eIdx; i++) {
+    const dStr = strFromDayIndex(i);
+    const perm = checkDatePermission(dStr);
+    if (!perm.allowed) { showToast(perm.reason); return; }
+  }
+
+  mutateAndSync(st => {
+    for (let i = sIdx; i <= eIdx; i++) {
+      const dStr = strFromDayIndex(i);
+      const existing = st.leaves.find(l => l.date === dStr && l.staffId === staffId);
+      if (existing) existing.note = note;
+      else st.leaves.push({ date: dStr, staffId, note });
+    }
+  });
+
+  closeModal('batchModal');
+  showToast(`批次登記完成（共 ${eIdx - sIdx + 1} 天）`);
+}
+
+/* =========================================================
+   9. SCHEDULE OVERVIEW & STATS DETAIL MODALS
+   ========================================================= */
+function openScheduleModal() {
+  const groups = [
+    { type: 'hc', title: '🏥 2027年 健康管理中心 週末(W六)開放日期' },
+    { type: 'mri', title: '🧲 2027年 第一/第二 MRI 保養排程' },
+    { type: 'ct', title: '🔧 116年 CT 保養排程（下午）' },
+    { type: 'holiday', title: '🎌 2027年（民國116年）國定假日' },
+    { type: 'dept', title: '📌 科內事項與備註' }
+  ];
+
+  let html = `<div class="alert-box alert-warn"><strong>🔧 Maxima CT (W四) 備註：</strong>還沒有壓保固。保固確定馬上排。</div>`;
+
+  groups.forEach(g => {
+    const items = state.schedules.filter(s => s.type === g.type).sort((a, b) => a.date.localeCompare(b.date));
+    html += `<div><strong>${g.title}（共 ${items.length} 項）</strong></div>`;
+    html += `<table class="tbl"><thead><tr><th style="width:110px;">日期</th><th style="width:52px;">星期</th><th>項目內容</th></tr></thead><tbody>`;
+    items.forEach(it => {
+      const { y, m, d } = parseDateStr(it.date);
+      html += `<tr><td>${it.date}</td><td>週${WEEKDAYS[weekdayOf(y, m, d)]}</td><td>${esc(it.title)}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+  });
+
+  document.getElementById('scheduleModalBody').innerHTML = html;
+  openModal('scheduleModal');
+}
+
+function openStatsModal(focusStaffId = null) {
+  const title = focusStaffId
+    ? `📊 ${getStaffById(focusStaffId)?.name || focusStaffId} — 休假次數明細（1月起）`
+    : '📊 全員休假累計次數（1月起・連續日算1次）';
+  document.getElementById('statsModalTitle').textContent = title;
+
+  const targetStaff = focusStaffId ? state.staff.filter(s => s.id === focusStaffId) : state.staff;
+
+  let html = `
+    <div class="alert-box alert-info">
+      統計 <strong>2027-01-01 至 2027-12-31</strong> 之預休；同一人相鄰日期（含跨月連續）合併計為 <strong>1 次</strong>。
+    </div>
+    <table class="tbl">
+      <thead><tr><th style="width:105px;">人員</th><th style="width:65px;">次數</th><th style="width:60px;">天數</th><th>各次休假區間明細</th></tr></thead>
+      <tbody>
+  `;
+
+  targetStaff.forEach(st => {
+    const stat = computeLeaveStats(st.id);
+    const segText = stat.segments.length
+      ? stat.segments.map((seg, i) => {
+          const noteStr = seg.notes.length ? `（${seg.notes.join('、')}）` : '';
+          return `<div>第${i + 1}次：<strong>${formatSegmentLabel(seg)}</strong>（${seg.days}天）${esc(noteStr)}</div>`;
+        }).join('')
+      : '<span class="hint">尚無預休紀錄</span>';
+
+    html += `
+      <tr>
+        <td><span class="badge" style="background:${esc(st.color)};color:#fff;">${esc(st.short)}</span> ${esc(st.name)}</td>
+        <td><strong style="color:var(--primary);">${stat.count} 次</strong></td>
+        <td>${stat.totalDays} 天</td>
+        <td>${segText}</td>
+      </tr>
+    `;
+  });
+
+  html += `</tbody></table>`;
+  document.getElementById('statsModalBody').innerHTML = html;
+  openModal('statsModal');
+}
+
+/* =========================================================
+   10. LINE EXPORT & CSV EXPORT
+   ========================================================= */
+function openLineModal() {
+  renderLineExport();
+  openModal('lineModal');
+}
+
+function buildLineTextForMonth(month) {
+  const prefix = `${YEAR}-${pad2(month)}-`;
+  const monthLeaves = state.leaves.filter(l => l.date.startsWith(prefix));
+  if (!monthLeaves.length) return '';
+
+  const headerExtra = month === 2 ? ' 過年2/5-2/12（除夕到初七）' : '';
+  const lines = [`${month}月${headerExtra}`];
+
+  state.staff.forEach(st => {
+    const items = monthLeaves.filter(l => l.staffId === st.id).sort((a, b) => a.date.localeCompare(b.date));
+    if (!items.length) return;
+
+    const groups = [];
+    items.forEach(it => {
+      const idx = dayIndexFromStr(it.date);
+      const note = (it.note || '').trim();
+      const last = groups[groups.length - 1];
+      if (last && idx - last.endIdx === 1 && last.note === note) {
+        last.end = it.date;
+        last.endIdx = idx;
+      } else {
+        groups.push({ start: it.date, end: it.date, endIdx: idx, note });
+      }
+    });
+
+    const formatted = groups.map(g => {
+      const s = parseDateStr(g.start);
+      const e = parseDateStr(g.end);
+      const dPart = g.start === g.end ? `${s.m}/${s.d}` : `${s.m}/${s.d}-${e.d}`;
+      return g.note ? `${dPart}（${g.note}）` : dPart;
+    }).join('、');
+
+    lines.push(`${st.short}：${formatted}`);
+  });
+
+  return lines.join('\n');
+}
+
+function renderLineExport() {
+  const scope = document.querySelector('input[name="lineScope"]:checked').value;
+  const includeStats = document.getElementById('lineIncludeStats').checked;
+
+  const blocks = ['總院預休規劃表（2027）'];
+  if (scope === 'month') {
+    const txt = buildLineTextForMonth(currentMonth);
+    blocks.push(txt || `${currentMonth}月\n（尚無預休登記）`);
+  } else {
+    let any = false;
+    for (let m = 1; m <= 12; m++) {
+      const txt = buildLineTextForMonth(m);
+      if (txt) { blocks.push(txt); any = true; }
+    }
+    if (!any) blocks.push('（2027全年尚無預休登記）');
+  }
+
+  if (includeStats) {
+    const statLines = ['【休假累計次數（2027/1月起算・連續日算1次）】'];
+    state.staff.forEach(st => {
+      const stat = computeLeaveStats(st.id);
+      statLines.push(`${st.short}（${st.name}）：${stat.count}次（共${stat.totalDays}天）`);
+    });
+    blocks.push(statLines.join('\n'));
+  }
+
+  document.getElementById('lineOutput').value = blocks.join('\n\n');
+}
+
+function copyLineText() {
+  const ta = document.getElementById('lineOutput');
+  ta.select();
+  navigator.clipboard?.writeText(ta.value).then(() => {
+    showToast('已複製 LINE 預休文字！');
+  }).catch(() => {
+    document.execCommand('copy');
+    showToast('已複製 LINE 預休文字！');
+  });
+}
+
+function exportCSV() {
+  const rows = [['日期', '星期', '員編', '姓名', '簡稱', '備註', '1月起累計次數', '1月起累計天數']];
+  const sorted = [...state.leaves].sort((a, b) => a.date.localeCompare(b.date) || a.staffId.localeCompare(b.staffId));
+  sorted.forEach(l => {
+    const st = getStaffById(l.staffId);
+    const { y, m, d } = parseDateStr(l.date);
+    const stat = computeLeaveStats(l.staffId);
+    rows.push([l.date, '週' + WEEKDAYS[weekdayOf(y, m, d)], l.staffId, st ? st.name : '', st ? st.short : '', l.note || '', stat.count, stat.totalDays]);
+  });
+
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `總院預休規劃表_2027_${getTodayLocal().str}.csv`;
+  a.click();
+  showToast('已匯出 CSV 檔案');
+}
+
+/* =========================================================
+   11. ADMIN AUTH, LOCK MANAGEMENT & SETTINGS
+   ========================================================= */
+function handleAdminClick() {
+  if (isAdmin) openSettingsModal();
+  else {
+    document.getElementById('adminPwdInput').value = '';
+    openModal('loginModal');
+    setTimeout(() => document.getElementById('adminPwdInput').focus(), 80);
+  }
+}
+
+function submitAdminLogin() {
+  const pwd = document.getElementById('adminPwdInput').value;
+  if (pwd === state.settings.adminPassword) {
+    isAdmin = true;
+    closeModal('loginModal');
+    renderAll();
+    showToast('已進入管理員模式');
+  } else {
+    showToast('密碼錯誤');
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  lockEditMode = false;
+  renderAll();
+  showToast('已登出管理員模式');
+}
+
+function toggleLockEditMode() {
+  if (!isAdmin) return;
+  lockEditMode = !lockEditMode;
+  renderAll();
+}
+
+function lockEntireCurrentMonth(lock) {
+  if (!isAdmin) return;
+  const total = daysInMonth(YEAR, currentMonth);
+  mutateAndSync(st => {
+    const set = new Set(st.lockedDates);
+    for (let d = 1; d <= total; d++) {
+      const str = toDateStr(YEAR, currentMonth, d);
+      if (lock) set.add(str);
+      else set.delete(str);
+    }
+    st.lockedDates = Array.from(set).sort();
+  });
+  showToast(lock ? `已手動鎖定 ${currentMonth} 月全部日期` : `已解除 ${currentMonth} 月手動鎖定`);
+}
+
+function openSettingsModal() {
+  if (!isAdmin) return;
+  switchSettingsTab(currentSettingsTab);
+  openModal('settingsModal');
+}
+
+function switchSettingsTab(tab) {
+  currentSettingsTab = tab;
+  document.querySelectorAll('#settingsTabs .tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['lock', 'staff', 'cloud'][i] === tab);
+  });
+
+  const box = document.getElementById('settingsTabContent');
+
+  if (tab === 'lock') {
+    let tableRows = '';
+    for (let m = 1; m <= 12; m++) {
+      const info = getMonthLockInfo(m);
+      const statusHtml = !state.settings.autoLockEnabled
+        ? '<span class="badge b-hc">未啟用</span>'
+        : (info.isAutoLocked
+            ? '<span class="badge b-holiday">🔒 已鎖死</span>'
+            : `<span class="badge b-hc">🔓 開放（餘${info.daysUntilStart - info.lockDays}天）</span>`);
+      tableRows += `<tr><td>2027/${m}月</td><td>2027-${pad2(m)}-01</td><td><strong>${info.lockStartStr}</strong></td><td>${statusHtml}</td></tr>`;
+    }
+
+    box.innerHTML = `
+      <div class="form-row">
+        <div class="field">
+          <label>自動鎖月規則</label>
+          <select id="setAutoLockEnabled">
+            <option value="true" ${state.settings.autoLockEnabled ? 'selected' : ''}>啟用（距離月初 N 日內自動鎖死）</option>
+            <option value="false" ${!state.settings.autoLockEnabled ? 'selected' : ''}>停用</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>提前鎖定天數（預設 5 日）</label>
+          <input type="number" min="0" max="60" id="setAutoLockDays" class="input" value="${state.settings.autoLockDays}" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label>變更管理員密碼</label>
+        <input type="text" id="setAdminPwd" class="input" value="${esc(state.settings.adminPassword)}" />
+      </div>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="saveLockSettings()">💾 儲存規則設定</button>
+
+      <div style="margin-top:12px; font-weight:700;">📅 2027 全年自動鎖定時程（以今日 ${getTodayLocal().str} 計算）</div>
+      <table class="tbl" style="margin-top:6px;">
+        <thead><tr><th>月份</th><th>月初</th><th>鎖定起始日</th><th>狀態</th></tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    `;
+  } else if (tab === 'staff') {
+    const listHtml = state.staff.map((st, idx) => `
+      <div class="item-row">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="avatar" style="background:${esc(st.color)}">${esc(st.short)}</span>
+          <span><strong>${esc(st.name)}</strong>（${esc(st.id)}）</span>
+        </div>
+        <button class="btn btn-sm btn-outline" style="color:var(--danger);" onclick="removeStaff(${idx})">移除</button>
+      </div>
+    `).join('');
+
+    box.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">${listHtml}</div>
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <strong>➕ 新增人員</strong>
+        <div class="form-row" style="margin-top:8px;">
+          <div class="field"><label>員編</label><input id="newStaffId" class="input" placeholder="如：18843" /></div>
+          <div class="field"><label>姓名</label><input id="newStaffName" class="input" placeholder="如：施沁妤" /></div>
+          <div class="field"><label>簡稱（1字）</label><input id="newStaffShort" class="input" maxlength="2" placeholder="如：妤" /></div>
+          <div class="field"><label>代表色</label><input id="newStaffColor" type="color" class="input" value="#0d9488" style="height:40px;padding:3px;" /></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="addStaff()">➕ 加入名單</button>
+      </div>
+    `;
+  } else if (tab === 'cloud') {
+    box.innerHTML = `
+      <div class="field">
+        <label>Google Apps Script (GAS v3) Web App 網址</label>
+        <input type="url" id="setGasUrl" class="input" value="${esc(state.settings.gasUrl || '')}" placeholder="https://script.google.com/macros/s/xxxx/exec" />
+        <div class="hint">設定後，桌機與手機每 10 秒及切換畫面時會自動雙向即時同步。</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveGasUrl()">💾 儲存雲端網址</button>
+        <button class="btn btn-outline" onclick="pullFromCloud({notify:true})">⬇️ 從雲端拉取</button>
+        <button class="btn btn-outline" onclick="forcePushAll()">⬆️ 立即推送至雲端</button>
+      </div>
+      <div style="border-top:1px solid var(--border); margin-top:14px; padding-top:12px;">
+        <strong>💾 本機 JSON 備份與還原</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn btn-outline" onclick="exportJSON()">⬇️ 下載備份</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            ⬆️ 匯入還原
+            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="resetAllDefaults()">⚠️ 重設預設資料</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function saveLockSettings() {
+  const enabled = document.getElementById('setAutoLockEnabled').value === 'true';
+  const days = Math.max(0, Number(document.getElementById('setAutoLockDays').value || 5));
+  const pwd = document.getElementById('setAdminPwd').value.trim();
+
+  mutateAndSync(st => {
+    st.settings.autoLockEnabled = enabled;
+    st.settings.autoLockDays = days;
+    if (pwd) st.settings.adminPassword = pwd;
+  });
+
+  switchSettingsTab('lock');
+  showToast('已儲存鎖定規則與密碼設定');
+}
+
+function addStaff() {
+  const id = document.getElementById('newStaffId').value.trim();
+  const name = document.getElementById('newStaffName').value.trim();
+  const short = document.getElementById('newStaffShort').value.trim() || name.slice(-1);
+  const color = document.getElementById('newStaffColor').value;
+  if (!id || !name) { showToast('請輸入員編與姓名'); return; }
+  if (state.staff.some(s => s.id === id)) { showToast('員編已存在'); return; }
+
+  mutateAndSync(st => {
+    st.staff.push({ id, name, short, color });
+  });
+
+  switchSettingsTab('staff');
+  showToast(`已新增人員：${name}`);
+}
+
+function removeStaff(idx) {
+  if (!confirm(`確定移除 ${state.staff[idx].name}？`)) return;
+  const targetId = state.staff[idx].id;
+  mutateAndSync(st => {
+    st.staff = st.staff.filter(s => s.id !== targetId);
+  });
+  switchSettingsTab('staff');
+}
+
+function saveGasUrl() {
+  state.settings.gasUrl = document.getElementById('setGasUrl').value.trim();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+  if (state.settings.gasUrl) {
+    pullFromCloud({ notify: true });
+    startRealtimeSync();
+  } else {
+    showToast('已清除雲端網址，切換為本機模式');
+  }
+}
+
+async function forcePushAll() {
+  if (!state.settings.gasUrl) { showToast('請先填入並儲存雲端網址'); return; }
+  isPushing = true;
+  updateSyncBadge('busy', '強制推送中...');
+  try {
+    await fetch(state.settings.gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'saveAll',
+        payload: {
+          staff: state.staff,
+          leaves: state.leaves,
+          schedules: state.schedules,
+          lockedDates: state.lockedDates,
+          settings: {
+            autoLockEnabled: state.settings.autoLockEnabled,
+            autoLockDays: state.settings.autoLockDays
+          }
+        }
+      })
+    });
+    lastSyncTime = formatNowTime();
+    updateSyncBadge('online', `即時同步 • ${lastSyncTime}`);
+    showToast('✅ 已成功初始化並推送至 Google Sheets');
+  } catch (e) {
+    updateSyncBadge('offline', '推送失敗');
+    showToast('推送失敗，請檢查網址與權限設定');
+  } finally {
+    isPushing = false;
+  }
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `總院預休規劃表_備份_${getTodayLocal().str}.json`;
+  a.click();
+  showToast('已下載 JSON 備份');
+}
+
+function importJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.leaves)) throw new Error('格式錯誤');
+      const gasUrl = state.settings.gasUrl;
+      state = Object.assign(createDefaultState(), parsed);
+      if (!state.settings.gasUrl) state.settings.gasUrl = gasUrl;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      if (state.settings.gasUrl) forcePushAll();
+      showToast('已還原 JSON 備份');
+    } catch (e) {
+      showToast('備份檔格式不正確');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllDefaults() {
+  if (!confirm('確定重設為 2027 初始預設資料？（將會覆蓋目前紀錄）')) return;
+  const gasUrl = state.settings.gasUrl;
+  state = createDefaultState();
+  state.settings.gasUrl = gasUrl;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+  if (gasUrl) forcePushAll();
+  closeModal('settingsModal');
+  showToast('已重設為預設資料');
+}
+
+/* =========================================================
+   12. MODAL, RESIZE & TOAST HELPERS + INIT
+   ========================================================= */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'dayModal') activeDayModalDate = null;
+}
+
+document.querySelectorAll('.modal-backdrop').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) closeModal(el.id);
+  });
+});
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => renderCalendar(), 150);
+});
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// Initialize
+renderAll();
+if (state.settings.gasUrl) {
+  pullFromCloud({ notify: false, silent: false });
+  startRealtimeSync();
+}
+</script>
+</body>
+</html>
